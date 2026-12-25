@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="For Salma ♥" />
+  <meta property="og:description" content="In every language, I love you." />
+  <title>For Salma ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+      color: #ffffff;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans", "Noto Sans Arabic", sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #140206 0%, #000000 68%);
+    }
+
+    /* Optional Windows 11-style window frame (toggle with F button) */
+    .app-window {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #000000;
+      transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .app-window.framed {
+      width: min(92vw, 760px);
+      height: min(88dvh, 760px);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 80px rgba(220, 20, 35, 0.24), 0 0 0 1px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    .titlebar {
+      display: none;
+      height: 34px;
+      padding: 0 0 0 12px;
+      background: #dbe6f2;
+      color: #111827;
+      font-size: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .app-window.framed .titlebar {
+      display: flex;
+    }
+
+    .titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .titlebar-icon {
+      color: #d81e1e;
+      font-size: 13px;
+    }
+
+    .titlebar-buttons {
+      display: flex;
+      height: 100%;
+    }
+
+    .titlebar-btn {
+      width: 44px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: #1f2937;
+      font-size: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease;
+    }
+
+    .titlebar-btn:hover {
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .titlebar-btn.close:hover {
+      background: #e81123;
+      color: #ffffff;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* Center reveal: Salma + subtle subtitle */
+    .center-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .center-overlay.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .center-name-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      animation: softPulse 3.2s ease-in-out infinite;
+    }
+
+    .center-name {
+      font-family: "Great Vibes", "Cormorant Garamond", Georgia, cursive, serif;
+      font-size: clamp(46px, 8.2vw, 88px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: #ffeaf0;
+      text-shadow:
+        0 0 12px rgba(255, 190, 204, 0.65),
+        0 0 28px rgba(226, 26, 38, 0.9),
+        0 0 56px rgba(190, 14, 28, 0.65);
+      letter-spacing: 0.02em;
+    }
+
+    .center-sub {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(13px, 1.9vw, 19px);
+      color: rgba(255, 214, 224, 0.88);
+      letter-spacing: 0.08em;
+      text-shadow:
+        0 0 10px rgba(220, 20, 35, 0.8),
+        0 0 24px rgba(0, 0, 0, 0.95);
+    }
+
+    @keyframes softPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+      }
+      50% {
+        transform: scale(1.035);
+        filter: brightness(1.12);
+      }
+    }
+
+    /* Elegant intro gate — unlocks audio smoothly on click/tap */
+    .intro-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: radial-gradient(circle at center, rgba(46, 4, 12, 0.96) 0%, #000000 68%);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    .intro-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 160, 180, 0.36);
+      background: rgba(22, 4, 8, 0.72);
+      color: #ffeaf0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(24px, 4.2vw, 34px);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow:
+        0 0 28px rgba(216, 30, 30, 0.36),
+        inset 0 0 18px rgba(255, 150, 175, 0.08);
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: gateBreath 2.4s ease-in-out infinite;
+    }
+
+    .intro-btn:hover {
+      transform: scale(1.05);
+      border-color: rgba(255, 190, 206, 0.72);
+      box-shadow:
+        0 0 42px rgba(230, 32, 44, 0.6),
+        inset 0 0 22px rgba(255, 170, 190, 0.14);
+    }
+
+    .intro-btn:active {
+      transform: scale(0.98);
+    }
+
+    .intro-heart {
+      color: #e6202e;
+      font-size: 0.92em;
+      text-shadow: 0 0 16px rgba(230, 32, 46, 0.95);
+    }
+
+    .intro-caption {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 210, 222, 0.48);
+    }
+
+    @keyframes gateBreath {
+      0%, 100% {
+        box-shadow: 0 0 26px rgba(216, 30, 30, 0.32), inset 0 0 16px rgba(255, 150, 175, 0.06);
+      }
+      50% {
+        box-shadow: 0 0 44px rgba(230, 32, 44, 0.56), inset 0 0 22px rgba(255, 170, 190, 0.14);
+      }
+    }
+
+    /* Discreet floating controls */
+    .controls {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(16, 10, 12, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      z-index: 20;
+      opacity: 0.34;
+      transition: opacity 0.25s ease;
+    }
+
+    .controls:hover,
+    .controls:focus-within {
+      opacity: 1;
+    }
+
+    .ctrl-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #f5f5f5;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(230, 32, 48, 0.44);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ctrl-btn.on {
+      background: rgba(220, 32, 44, 0.78);
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .controls {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: max(14px, env(safe-area-inset-bottom));
+        opacity: 0.52;
+      }
+
+      .ctrl-label {
+        display: none;
+      }
+
+      .ctrl-btn {
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Elegant Entry Screen (guarantees smooth sound autoplay on mobile & desktop) -->
+  <div id="introGate" class="intro-gate">
+    <button id="introBtn" class="intro-btn" type="button">
+      <span>For Salma</span>
+      <span class="intro-heart">♥</span>
+    </button>
+    <div class="intro-caption">Tap to open</div>
+  </div>
+
+  <div class="stage">
+    <div id="appWindow" class="app-window">
+      <div class="titlebar">
+        <div class="titlebar-left">
+          <span class="titlebar-icon">♥</span>
+          <span id="windowTitleText">For Salma</span>
+        </div>
+        <div class="titlebar-buttons">
+          <button class="titlebar-btn" title="Minimize" aria-label="Minimize">─</button>
+          <button id="frameMaxBtn" class="titlebar-btn" title="Toggle fullscreen window" aria-label="Maximize">□</button>
+          <button id="frameCloseBtn" class="titlebar-btn close" title="Exit window frame" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="heartCanvas"></canvas>
+        <div id="centerOverlay" class="center-overlay">
+          <div id="centerNameWrap" class="center-name-wrap">
+            <div id="centerOverlayName" class="center-name">Salma</div>
+            <div id="centerOverlaySub" class="center-sub">In every language, I love you</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="soundBtn" class="ctrl-btn" title="Toggle Sound (M)">
+      <span id="soundIcon">🔇</span>
+      <span class="ctrl-label" id="soundLabel">Sound</span>
+    </button>
+    <button id="replayBtn" class="ctrl-btn" title="Replay animation (R)">
+      <span>↻</span>
+      <span class="ctrl-label">Replay</span>
+    </button>
+    <button id="frameBtn" class="ctrl-btn" title="Toggle Windows 11 frame (F)">
+      <span>▢</span>
+      <span class="ctrl-label">Frame</span>
+    </button>
+  </div>
+
+  <audio id="customAudio" loop preload="auto"></audio>
+
+  <script>
+    // =========================================================================
+    //  CONFIG — Edit anything here to customize the entire site in one place
+    // =========================================================================
+    const CONFIG = {
+      WINDOW_TITLE: "For Salma",
+      BG_COLOR: "#000000",
+
+      // Center reveal after the heart finishes building
+      CENTER_NAME: "Salma",
+      CENTER_SUBTITLE: "In every language, I love you",
+      CENTER_CLEAR_ZONE: true,      // Keeps a clean hollow space in the center so the name stands out
+
+      // Base crimson-red palette (matching the reel)
+      BASE_COLORS: [
+        [216, 30, 30],
+        [230, 32, 32],
+        [200, 24, 28],
+        [240, 44, 48],
+        [186, 20, 24],
+      ],
+      FLASH_COLOR: [255, 190, 204], // Soft pink/white shimmer highlight
+      FLASH_MIX: 0.6,               // Matches mix(c, FLASH, 0.6) in 100.py
+
+      // Timing (matches step() and shimmer() from 100.py)
+      TICK_MS: 16,
+      SPAWN_RATE: 0.72,             // Smooth ~6s build matching the reel pacing
+      FADE_SPEED: 0.065,            // Per-phrase fade-in speed
+      SHIMMER_COUNT: 3,             // Phrases flashing per shimmer tick
+      SHIMMER_INTERVAL_MS: 160,     // Matches cv.after(160, shimmer)
+      SHIMMER_DURATION_MS: 200,     // Matches cv.after(200, restore)
+
+      // Typography & packing
+      FONT_FAMILY: '"Segoe UI", system-ui, -apple-system, "Noto Sans", "Noto Sans Arabic", sans-serif',
+      MIN_FONT_PX: 9,
+      MAX_FONT_PX: 14,
+      START_FRAMED: false,          // Set true to start inside the Windows 11 window frame
+
+      // Bottom tip anchor phrase (visible at bottom vertex in reel)
+      TIP_PHRASE: "Nakupenda",
+
+      // Audio file placed next to index.html (relative path works on GitHub Pages & locally!)
+      AUDIO_FILE: "sound.mp3",
+      AUDIO_VOLUME: 0.85,
+
+      // 75 "I love you" phrases (Arabic, Latin, Cyrillic, Greek, Indic, CJK, etc.)
+      PHRASES: [
+        "I love you", "أحبك", "Te amo", "Je t'aime", "Ich liebe dich",
+        "Ti amo", "Eu te amo", "Я тебя люблю", "我爱你", "愛してる",
+        "사랑해", "Seni seviyorum", "Ik hou van jou", "Jag älskar dig", "Jeg elsker deg",
+        "Jeg elsker dig", "Minä rakastan sinua", "Kocham cię", "Miluji tě", "Ľúbim ťa",
+        "Szeretlek", "Te iubesc", "Обичам те", "Σ' αγαπώ", "Я тебе кохаю",
+        "Volim te", "Волим те", "Ljubim te", "Ma armastan sind", "Es tevi mīlu",
+        "Aš tave myliu", "Ég elska þig", "Tá grá agam duit", "Dw i'n dy garu di", "T'estimo",
+        "Maite zaitut", "Quérote", "Inħobbok", "Të dua", "Те сакам",
+        "Я цябе кахаю", "მე შენ მიყვარხარ", "Ես քեզ սիրում եմ", "Səni sevirəm", "Мен сені жақсы көремін",
+        "Men seni sevaman", "دوستت دارم", "میں تم سے پیار کرتا ہوں", "मैं तुमसे प्यार करता हूँ", "আমি তোমাকে ভালোবাসি",
+        "நான் உன்னை காதலிக்கிறேன்", "నేను నిన్ను ప్రేమిస్తున్నాను", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു", "म तिमीलाई माया गर्छु",
+        "मी तुझ्यावर प्रेम करतो", "હું તને પ્રેમ કરું છું", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ", "මම ඔයාට ආදරෙයි", "Anh yêu em",
+        "ฉันรักคุณ", "ខ្ញុំស្រឡាញ់អ្នក", "Aku cinta kamu", "Saya cinta padamu", "Mahal kita",
+        "ချစ်တယ်", "Би чамд хайртай", "Nakupenda", "Ek is lief vir jou", "Ngiyakuthanda",
+        "Waan ku jeclahay", "Aḥụrụ m gị n'anya", "Mo nifẹ rẹ", "እወድሃለሁ", "Aloha au iā ʻoe",
+      ],
+    };
+
+    // =========================================================================
+    //  Seeded RNG & color helpers
+    // =========================================================================
+    function createRng(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function mixColor(c1, c2, k) {
+      return [
+        c1[0] + (c2[0] - c1[0]) * k,
+        c1[1] + (c2[1] - c1[1]) * k,
+        c1[2] + (c2[2] - c1[2]) * k,
+      ];
+    }
+
+    function rgbStr(c, alpha = 1) {
+      const r = Math.max(0, Math.min(255, Math.round(c[0])));
+      const g = Math.max(0, Math.min(255, Math.round(c[1])));
+      const b = Math.max(0, Math.min(255, Math.round(c[2])));
+      return alpha >= 1 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+    }
+
+    const RTL_REGEX = /[\u0591-\u07FF\uFB1D-\uFDFD\uFE70-\uFEFC]/;
+
+    // =========================================================================
+    //  DOM & Audio
+    // =========================================================================
+    const introGate = document.getElementById("introGate");
+    const introBtn = document.getElementById("introBtn");
+    const appWindow = document.getElementById("appWindow");
+    const canvas = document.getElementById("heartCanvas");
+    const ctx = canvas.getContext("2d");
+    const centerOverlay = document.getElementById("centerOverlay");
+    const centerOverlayName = document.getElementById("centerOverlayName");
+    const centerOverlaySub = document.getElementById("centerOverlaySub");
+    const soundBtn = document.getElementById("soundBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+    const replayBtn = document.getElementById("replayBtn");
+    const frameBtn = document.getElementById("frameBtn");
+    const frameMaxBtn = document.getElementById("frameMaxBtn");
+    const frameCloseBtn = document.getElementById("frameCloseBtn");
+    const audioEl = document.getElementById("customAudio");
+
+    document.title = `${CONFIG.WINDOW_TITLE} ♥`;
+    document.getElementById("windowTitleText").textContent = CONFIG.WINDOW_TITLE;
+    centerOverlayName.textContent = CONFIG.CENTER_NAME;
+    centerOverlaySub.textContent = CONFIG.CENTER_SUBTITLE;
+
+    if (CONFIG.AUDIO_FILE) {
+      audioEl.src = CONFIG.AUDIO_FILE;
+      audioEl.volume = CONFIG.AUDIO_VOLUME;
+    }
+
+    if (CONFIG.START_FRAMED) {
+      appWindow.classList.add("framed");
+      frameBtn.classList.add("on");
+    }
+
+    let soundEnabled = false;
+    let started = false;
+
+    function updateSoundUI() {
+      if (soundEnabled) {
+        soundIcon.textContent = "🔊";
+        soundLabel.textContent = "Sound";
+        soundBtn.classList.add("on");
+      } else {
+        soundIcon.textContent = "🔇";
+        soundLabel.textContent = "Muted";
+        soundBtn.classList.remove("on");
+      }
+    }
+
+    function playAudio(restart = false) {
+      if (!CONFIG.AUDIO_FILE) return;
+      if (restart) audioEl.currentTime = 0;
+      audioEl.play().then(() => {
+        soundEnabled = true;
+        updateSoundUI();
+      }).catch(() => {
+        soundEnabled = false;
+        updateSoundUI();
+      });
+    }
+
+    function toggleSound() {
+      if (!CONFIG.AUDIO_FILE) return;
+      if (soundEnabled) {
+        audioEl.pause();
+        soundEnabled = false;
+        updateSoundUI();
+      } else {
+        playAudio(false);
+      }
+    }
+
+    // =========================================================================
+    //  Heart Layout & Animation Engine
+    // =========================================================================
+    let width = 800;
+    let height = 800;
+    let dpr = 1;
+    let fontSize = 12;
+
+    let layoutItems = [];
+    let spawnIndex = 0;
+    let spawned = [];
+    let acc = 0;
+    let spawning = true;
+    let shimmering = false;
+    let shimmerTimer = null;
+    let lastTime = 0;
+    let tickAccumulator = 0;
+    let rng = createRng(42);
+
+    function heartXY(angle, scale) {
+      const s = Math.sin(angle);
+      const x = 16 * s * s * s;
+      const y =
+        13 * Math.cos(angle) -
+        5 * Math.cos(2 * angle) -
+        2 * Math.cos(3 * angle) -
+        Math.cos(4 * angle);
+      return [x * scale, y * scale];
+    }
+
+    function buildLayout() {
+      rng = createRng(42);
+      const placed = [];
+      const result = [];
+
+      const minDim = Math.min(width, height);
+      const maxScale = (minDim * 0.435) / 16.5;
+      fontSize = Math.max(
+        CONFIG.MIN_FONT_PX,
+        Math.min(CONFIG.MAX_FONT_PX, Math.round(minDim * 0.0175))
+      );
+
+      ctx.font = `700 ${fontSize}px ${CONFIG.FONT_FAMILY}`;
+      const lineH = fontSize * 1.18;
+      const centerX = width / 2;
+      const centerY = height / 2 - maxScale * 1.25;
+
+      // Soft visual center of the heart where "Salma" sits cleanly
+      const clearCX = width / 2;
+      const clearCY = height / 2;
+      const clearRX = Math.max(96, maxScale * 7.6);
+      const clearRY = Math.max(54, maxScale * 4.5);
+
+      // Position overlay cleanly at heart center
+      centerOverlay.style.paddingTop = "0px";
+
+      function insideClearZone(cx, cy, w, h) {
+        if (!CONFIG.CENTER_CLEAR_ZONE || !CONFIG.CENTER_NAME) return false;
+        // Check ellipse distance with slight allowance for phrase width/height
+        const nx = (cx - clearCX) / (clearRX + w * 0.32);
+        const ny = (cy - clearCY) / (clearRY + h * 0.35);
+        return nx * nx + ny * ny < 1;
+      }
+
+      function collides(cx, cy, w, h, padX = 5, padY = 2.5) {
+        if (insideClearZone(cx, cy, w, h)) return true;
+        const x1 = cx - w / 2 - padX;
+        const y1 = cy - h / 2 - padY;
+        const x2 = cx + w / 2 + padX;
+        const y2 = cy + h / 2 + padY;
+        for (let i = 0; i < placed.length; i++) {
+          const b = placed[i];
+          if (!(x2 < b[0] || x1 > b[2] || y2 < b[1] || y1 > b[3])) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      // Concentric heart rings from outer border inward
+      const ringFactors = [1.0, 0.895, 0.79, 0.685, 0.58, 0.475, 0.37, 0.27, 0.18];
+      let phraseIdx = 0;
+
+      for (let r = 0; r < ringFactors.length; r++) {
+        const scale = maxScale * ringFactors[r];
+        const steps = Math.max(24, Math.round(scale * 18));
+
+        // Start near upper-right lobe and sweep clockwise around right -> bottom -> left -> top-left
+        for (let s = 0; s < steps; s++) {
+          const angle = 0.25 + Math.PI * 2 * (s / steps);
+          const [hx, hy] = heartXY(angle, scale);
+          const cx = centerX + hx;
+          const cy = centerY - hy;
+
+          const text = CONFIG.PHRASES[phraseIdx % CONFIG.PHRASES.length];
+          const w = Math.max(fontSize * 2.2, ctx.measureText(text).width);
+
+          if (!collides(cx, cy, w, lineH)) {
+            placed.push([
+              cx - w / 2 - 3.5,
+              cy - lineH / 2 - 1.5,
+              cx + w / 2 + 3.5,
+              cy + lineH / 2 + 1.5,
+            ]);
+            const base = CONFIG.BASE_COLORS[Math.floor(rng() * CONFIG.BASE_COLORS.length)];
+            const color = mixColor(base, [255, 90, 90], Math.min(0.18, r * 0.02));
+            result.push({
+              x: cx,
+              y: cy,
+              text,
+              rtl: RTL_REGEX.test(text),
+              baseColor: color,
+              progress: 0,
+              flashUntil: 0,
+            });
+            phraseIdx++;
+          }
+        }
+      }
+
+      // Bottom tip anchor phrase (like "Nakupenda" in the reel)
+      if (CONFIG.TIP_PHRASE) {
+        const tipX = centerX;
+        const tipY = centerY + 17.2 * maxScale + lineH * 0.65;
+        const tipW = ctx.measureText(CONFIG.TIP_PHRASE).width;
+        if (!collides(tipX, tipY, tipW, lineH, 1, 1)) {
+          result.push({
+            x: tipX,
+            y: tipY,
+            text: CONFIG.TIP_PHRASE,
+            rtl: RTL_REGEX.test(CONFIG.TIP_PHRASE),
+            baseColor: CONFIG.BASE_COLORS[0],
+            progress: 0,
+            flashUntil: 0,
+          });
+        }
+      }
+
+      return result;
+    }
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = Math.max(300, Math.floor(rect.width));
+      height = Math.max(300, Math.floor(rect.height));
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const wasDone = started && !spawning && shimmering;
+      layoutItems = buildLayout();
+
+      if (wasDone) {
+        for (let i = 0; i < layoutItems.length; i++) {
+          layoutItems[i].progress = 1;
+        }
+        spawned = layoutItems.slice();
+        spawnIndex = layoutItems.length;
+        centerOverlay.classList.add("visible");
+      } else {
+        resetAnimation();
+      }
+    }
+
+    function stopShimmer() {
+      shimmering = false;
+      if (shimmerTimer) {
+        clearInterval(shimmerTimer);
+        shimmerTimer = null;
+      }
+    }
+
+    function startShimmer() {
+      if (shimmering || spawned.length === 0) return;
+      shimmering = true;
+
+      if (CONFIG.CENTER_NAME) {
+        centerOverlay.classList.add("visible");
+      }
+
+      shimmerTimer = setInterval(() => {
+        const now = performance.now();
+        for (let k = 0; k < CONFIG.SHIMMER_COUNT; k++) {
+          const item = spawned[Math.floor(Math.random() * spawned.length)];
+          if (item) {
+            item.flashUntil = now + CONFIG.SHIMMER_DURATION_MS;
+          }
+        }
+      }, CONFIG.SHIMMER_INTERVAL_MS);
+    }
+
+    function resetAnimation() {
+      stopShimmer();
+      centerOverlay.classList.remove("visible");
+      spawned = [];
+      spawnIndex = 0;
+      acc = 0;
+      spawning = true;
+      for (let i = 0; i < layoutItems.length; i++) {
+        layoutItems[i].progress = 0;
+        layoutItems[i].flashUntil = 0;
+      }
+      lastTime = performance.now();
+      tickAccumulator = 0;
+    }
+
+    function stepSimulation() {
+      if (!started) return;
+
+      if (spawning) {
+        acc += CONFIG.SPAWN_RATE;
+        while (acc >= 1) {
+          acc -= 1;
+          if (spawnIndex < layoutItems.length) {
+            spawned.push(layoutItems[spawnIndex]);
+            spawnIndex++;
+          } else {
+            spawning = false;
+            break;
+          }
+        }
+      }
+
+      let anyActive = false;
+      for (let i = 0; i < spawned.length; i++) {
+        const item = spawned[i];
+        if (item.progress < 1) {
+          item.progress = Math.min(1, item.progress + CONFIG.FADE_SPEED);
+          anyActive = true;
+        }
+      }
+
+      if (!spawning && !anyActive && !shimmering) {
+        startShimmer();
+      }
+    }
+
+    function render(now) {
+      ctx.fillStyle = CONFIG.BG_COLOR;
+      ctx.fillRect(0, 0, width, height);
+
+      if (!started) return;
+
+      ctx.font = `700 ${fontSize}px ${CONFIG.FONT_FAMILY}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let i = 0; i < spawned.length; i++) {
+        const item = spawned[i];
+        let col = item.baseColor;
+        if (item.flashUntil > now) {
+          col = mixColor(col, CONFIG.FLASH_COLOR, CONFIG.FLASH_MIX);
+        }
+        ctx.direction = item.rtl ? "rtl" : "ltr";
+        ctx.fillStyle = rgbStr(col, item.progress);
+        ctx.fillText(item.text, item.x, item.y);
+      }
+    }
+
+    function loop(now) {
+      const dt = Math.min(80, now - lastTime);
+      lastTime = now;
+      tickAccumulator += dt;
+
+      while (tickAccumulator >= CONFIG.TICK_MS) {
+        tickAccumulator -= CONFIG.TICK_MS;
+        stepSimulation();
+      }
+
+      render(now);
+      requestAnimationFrame(loop);
+    }
+
+    // Subtle sparkle ripple on hover/tap
+    function triggerRipple(clientX, clientY) {
+      if (!started) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const now = performance.now();
+      const radiusSq = 85 * 85;
+
+      for (let i = 0; i < spawned.length; i++) {
+        const item = spawned[i];
+        const dx = item.x - x;
+        const dy = item.y - y;
+        if (dx * dx + dy * dy <= radiusSq) {
+          item.flashUntil = now + 260;
+        }
+      }
+    }
+
+    // =========================================================================
+    //  Events
+    // =========================================================================
+    function startExperience() {
+      if (started) return;
+      started = true;
+      introGate.classList.add("hidden");
+      resetAnimation();
+      playAudio(true);
+    }
+
+    introBtn.addEventListener("click", startExperience);
+    introGate.addEventListener("click", startExperience);
+
+    soundBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleSound();
+    });
+
+    replayBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!started) {
+        startExperience();
+        return;
+      }
+      resetAnimation();
+      if (soundEnabled) playAudio(true);
+    });
+
+    function toggleFrame() {
+      const framed = appWindow.classList.toggle("framed");
+      frameBtn.classList.toggle("on", framed);
+      setTimeout(resize, 260);
+    }
+
+    frameBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFrame();
+    });
+    frameMaxBtn.addEventListener("click", toggleFrame);
+    frameCloseBtn.addEventListener("click", toggleFrame);
+
+    canvas.addEventListener("click", (e) => {
+      triggerRipple(e.clientX, e.clientY);
+    });
+
+    let lastMove = 0;
+    canvas.addEventListener("pointermove", (e) => {
+      const now = performance.now();
+      if (now - lastMove < 90) return;
+      lastMove = now;
+      triggerRipple(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (!started && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        startExperience();
+        return;
+      }
+      const key = e.key.toLowerCase();
+      if (key === "r") {
+        resetAnimation();
+        if (soundEnabled) playAudio(true);
+      } else if (key === "m") {
+        toggleSound();
+      } else if (key === "f") {
+        toggleFrame();
+      }
+    });
+
+    window.addEventListener("resize", resize);
+
+    // Boot
+    resize();
+    lastTime = performance.now();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
